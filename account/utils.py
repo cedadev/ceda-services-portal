@@ -50,7 +50,7 @@ def keycloak_apply_globus_link(user, globusaccountid):
         username=settings.get("USERNAME"),
         password=settings.get("PASSWORD"),
         user_realm_name=settings.get("USER_REALM_NAME", settings.get("REALM_NAME")),
-        verify=settings.get("VERIFY", True),
+        verify=settings.get("TLS_VERIFY", True),
     )
     logger.info(f"Keykloak admin: {keycloak_admin}")
     logger.info(f"Keykloak admin token: {keycloak_admin.token}")
