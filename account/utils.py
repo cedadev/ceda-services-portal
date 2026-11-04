@@ -64,13 +64,7 @@ def keycloak_apply_globus_link(user, globusaccountid):
     user = keycloak_admin.get_user(kc_user_id)
     logger.info(f"user: {user}")
 
-    attributes = user.get("attributes", {})
-    logger.info(f"attributes: {attributes}")
-
-    attributes.update({"globusaccountid": globusaccountid})
-
-    user["attributes"] = attributes
-    logger.info(f'user["attributes"]: {user["attributes"]}')
-
-
-    keycloak_admin.update_user(kc_user_id, user)
+    keycloak_admin.update_user(
+        kc_user_id,
+        {"attributes": {"globusaccountid": globusaccountid}},
+    )
