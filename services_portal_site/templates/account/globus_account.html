@@ -16,12 +16,12 @@
             </p>
 {% if request.user.globusaccountid %}
             <p>
-                <b>Linked to JASMIN account: <code>{{ request.user.globusaccountid }}</code></b>
+                <b>Linked to GLOBUS account: <code>{{ request.user.globusaccountid }}</code></b>
             </p>
         </div>
     </div>
     <div class="col-sm-12 col-md-12">
-        <a href="{{ globus_account }}" class="float-right btn btn-md btn-primary" style="color:white">JASMIN account</a>
+        <a href="{{ globus_account }}" class="float-right btn btn-md btn-primary" style="color:white">GLOBUS account</a>
     </div>
 {% else %}
         </div>
