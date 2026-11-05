@@ -152,7 +152,7 @@ class CEDAUser(auth_models.AbstractUser, NotifiableUserMixin):
 
     jasminaccountid = models.CharField(unique=True, max_length=20, null=True, blank=True)
 
-    globusaccountid = models.CharField(unique=True, max_length=20, null=True, blank=True)
+    globusaccountid = models.CharField(unique=True, max_length=40, null=True, blank=True)
 
     has_ftp_password = models.BooleanField(
         default=False,
