@@ -56,19 +56,25 @@ def access_token_api_create(request):
     response_json = response.json()
 
     api_response = {}
+
     if response.status_code == 200:
 
-        token = AccessTokens.objects.filter(user=user).order_by("expiry")[0]
-        response = common.delete_access_token(token=token)
+        old_token = AccessTokens.objects.filter(user=user).order_by("expiry").first()
+
+        if old_token:
+            response = common.delete_access_token(token=old_token)
+
+        token_expiry = timezone.now() + timedelta(seconds=int(response_json["expires_in"]))
+
         AccessTokens.objects.create(
             token=response_json["access_token"],
             user=CEDAUser.objects.filter(username=userid).first(),
-            expiry=timezone.now() + timedelta(seconds=int(response_json["expires_in"])),
+            expiry=token_expiry,
             token_name=request.POST.get("token_name", None),
         )
         api_response = {
             "access_token": response_json["access_token"],
-            "expires": token.expiry
+            "expires": token_expiry
         }
 
     else:
